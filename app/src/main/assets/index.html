@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101722"><title>عارض النماذج ثلاثية الأبعاد</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101722;color:#f4f7fb;font-family:Arial,sans-serif}
+header{padding:18px 16px;background:#182434;border-bottom:1px solid #2b3a4e}h1{font-size:20px;margin:0 0 6px}p{color:#b6c4d6;font-size:13px;margin:0}
+main{padding:14px;display:flex;flex-direction:column;gap:12px}button{border:0;border-radius:12px;padding:14px 16px;background:#2878d0;color:white;font-size:16px;font-weight:bold}
+#stage{height:62vh;min-height:330px;background:#1a2635;border:1px solid #30445d;border-radius:16px;overflow:hidden}
+model-viewer{width:100%;height:100%;background:radial-gradient(ellipse at center,#2b3c50,#121c29);--poster-color:transparent}
+.row{display:flex;gap:8px}.row button{flex:1;background:#31445c;font-size:14px}.hint{line-height:1.7;text-align:center;padding:8px}
+#filename{color:#9fcaff;text-align:center;overflow-wrap:anywhere}
+</style></head><body>
+<header><h1>عارض النماذج ثلاثية الأبعاد</h1><p>افتح ملفات GLB وGLTF واعرضها باللمس</p></header>
+<main>
+<button onclick="AndroidBridge.chooseModel()">اختيار نموذج من الهاتف</button>
+<div id="stage"><model-viewer id="viewer" camera-controls touch-action="pan-y" auto-rotate rotation-per-second="18deg" shadow-intensity="1" exposure="1" environment-image="neutral"></model-viewer></div>
+<div id="filename" class="hint">لم يتم اختيار نموذج بعد</div>
+<div class="row"><button onclick="document.getElementById('viewer').cameraOrbit='0deg 75deg 105%'">إعادة ضبط العرض</button><button onclick="document.getElementById('viewer').autoRotate=!document.getElementById('viewer').autoRotate">تشغيل / إيقاف الدوران</button></div>
+<p class="hint">اسحب بإصبعك لتدوير النموذج، واستخدم إصبعين للتكبير. يلزم اتصال بالإنترنت لتحميل محرك العرض.</p>
+</main>
+<script>
+window.loadLocalModel=function(b64,name){
+ try{const raw=atob(b64),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+ const blob=new Blob([bytes],{type:name.toLowerCase().endsWith('.gltf')?'model/gltf+json':'model/gltf-binary'});
+ const url=URL.createObjectURL(blob),viewer=document.getElementById('viewer'),old=viewer.getAttribute('src');viewer.src=url;
+ if(old&&old.startsWith('blob:'))URL.revokeObjectURL(old);
+ document.getElementById('filename').textContent='النموذج الحالي: '+name;
+ }catch(e){alert('تعذر تحميل الملف: '+e.message)}
+};
+</script></body></html>
